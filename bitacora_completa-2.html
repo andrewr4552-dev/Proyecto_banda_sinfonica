@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ENS Sagrado Corazón - Bitácora Pro 2026</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --azul: #001f3f; --oro: #FFD700; --verde: #27ae60; --rojo: #e74c3c; --naranja: #f39c12; --celeste: #3498db; }
+        body { margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; background-color: #f0f4f8; }
+
+        /* --- HOME --- */
+        #home {
+            display: block; width: 100%; min-height: 100vh;
+            background: radial-gradient(circle, #003366, #000c1a);
+            color: white; text-align: center; padding: 40px 20px; box-sizing: border-box;
+            position: absolute; top: 0; left: 0; z-index: 1000; overflow: hidden;
+        }
+        .inst-fijo { position: absolute; opacity: 0.45; z-index: 1; filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5)); }
+        .i-tpt { top: 5%; left: 5%; font-size: 70px; transform: rotate(15deg); }
+        .i-tbn { top: 5%; right: 5%; font-size: 90px; transform: rotate(-25deg) scaleX(-1); }
+        .i-sax { top: 35%; right: -5%; font-size: 110px; transform: rotate(-15deg); }
+        .i-tam { bottom: 15%; left: -5%; font-size: 85px; transform: rotate(10deg); }
+        .i-cla { bottom: 5%; right: 10%; font-size: 65px; transform: rotate(-20deg); }
+
+        .nota-v { position: absolute; opacity: 0; animation: subida 4s infinite linear; z-index: 2; user-select: none; }
+        @keyframes subida { 
+            0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 0; } 
+            50% { opacity: 0.8; } 
+            100% { transform: translateY(-120px) translateX(30px) scale(1.3) rotate(360deg); opacity: 0; } 
+        }
+
+        .logo-h { position: relative; z-index: 10; margin-top: 15px; }
+        .titulo-h { font-size: 22px; font-weight: 900; text-transform: uppercase; border-bottom: 4px solid var(--oro); display: inline-block; padding-bottom: 8px; line-height: 1.2; }
+
+        .banners-grid { position: relative; z-index: 100; margin-top: 35px; }
+        .card-h {
+            background: white; color: var(--azul); border-radius: 20px; padding: 22px; margin-bottom: 15px;
+            display: flex; align-items: center; box-shadow: 0 12px 25px rgba(0,0,0,0.5); cursor: pointer; border-left: 10px solid var(--oro);
+        }
+
+        /* --- APP INTERNA --- */
+        #app { display: none; padding-bottom: 110px; }
+        .nav-top { background: white; padding: 18px; position: sticky; top: 0; z-index: 500; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        
+        .c-alumno { background: white; border-radius: 18px; padding: 18px; margin: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); border-left: 8px solid var(--azul); }
+        .n-clic { cursor: pointer; margin-bottom: 12px; }
+        .n-txt { font-size: 20px; font-weight: 800; color: #2c3e50; text-decoration: underline; text-decoration-color: var(--oro); }
+
+        .grid-asist { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .b-opt { padding: 14px; border-radius: 12px; border: 2px solid #eee; background: #f9f9f9; font-size: 12px; font-weight: 900; text-align: center; color: #777; transition: 0.2s; cursor: pointer; }
+        
+        .p-on { background: var(--verde) !important; color: white !important; }
+        .a-on { background: var(--rojo) !important; color: white !important; }
+        .t-on { background: var(--naranja) !important; color: white !important; }
+        .e-on { background: var(--celeste) !important; color: white !important; }
+
+        .btn-save-dia { background: var(--azul); color: white; width: 92%; margin: 20px 4%; padding: 22px; border: none; border-radius: 20px; font-weight: 900; font-size: 18px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); cursor: pointer; }
+
+        /* FOOTER NAVEGACIÓN */
+        .nav-footer { position: fixed; bottom: 0; width: 100%; background: white; display: grid; grid-template-columns: repeat(6, 1fr); padding: 10px 0; border-top: 1px solid #eee; z-index: 2000; height: 75px; align-items: center; }
+        .n-item { text-align: center; color: #999; font-size: 10px; font-weight: 700; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+        .n-item.active { color: var(--azul); }
+        .n-item i { font-size: 22px; margin-bottom: 5px; }
+        .active .icon-box-active { background: var(--azul); color: white; border-radius: 8px; padding: 4px 8px; margin-bottom: 2px; }
+
+        /* MODAL */
+        .overlay { display: none; position: fixed; z-index: 3000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); align-items: center; justify-content: center; backdrop-filter: blur(5px); overflow-y: auto; }
+        .m-box { background: white; width: 92%; max-width: 500px; border-radius: 25px; padding: 25px; text-align: center; box-sizing: border-box; margin: 20px auto; max-height: 90vh; overflow-y: auto; }
+        .s-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px; }
+        .s-box { padding: 12px; border-radius: 12px; color: white; font-weight: 900; }
+
+        .tab { display: none; padding: 15px; animation: f-in 0.3s; }
+        .tab.active { display: block; }
+        @keyframes f-in { from { opacity: 0; } to { opacity: 1; } }
+
+        /* FORMULARIOS */
+        .form-group { margin-bottom: 15px; text-align: left; }
+        .form-group label { display: block; font-size: 12px; font-weight: 700; color: #555; margin-bottom: 5px; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 10px; font-family: 'Montserrat', sans-serif; font-size: 14px; box-sizing: border-box; }
+        .form-group textarea { min-height: 80px; resize: vertical; }
+        
+        .btn-primary { background: var(--azul); color: white; padding: 14px 25px; border: none; border-radius: 12px; font-weight: 900; font-size: 14px; cursor: pointer; margin: 5px; }
+        .btn-success { background: var(--verde); color: white; padding: 14px 25px; border: none; border-radius: 12px; font-weight: 900; font-size: 14px; cursor: pointer; margin: 5px; }
+        .btn-danger { background: var(--rojo); color: white; padding: 14px 25px; border: none; border-radius: 12px; font-weight: 900; font-size: 14px; cursor: pointer; margin: 5px; }
+        .btn-secondary { background: #777; color: white; padding: 14px 25px; border: none; border-radius: 12px; font-weight: 900; font-size: 14px; cursor: pointer; margin: 5px; }
+
+        /* CARDS DE EVENTOS */
+        .evento-card { background: white; border-radius: 15px; padding: 15px; margin-bottom: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border-left: 6px solid var(--oro); }
+        .evento-img { width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin: 10px 0; }
+        .evento-video { width: 100%; height: 200px; border-radius: 12px; margin: 10px 0; }
+        .redes-links { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+        .red-link { padding: 8px 15px; border-radius: 8px; color: white; text-decoration: none; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+        .red-fb { background: #1877f2; }
+        .red-ig { background: #e4405f; }
+        .red-yt { background: #ff0000; }
+        .red-tk { background: #000000; }
+        .red-wa { background: #25d366; }
+
+        /* AVISOS */
+        .aviso-card { background: white; border-radius: 15px; padding: 15px; margin-bottom: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border-left: 6px solid var(--celeste); }
+        .badge { display: inline-block; padding: 5px 10px; border-radius: 20px; font-size: 10px; font-weight: 900; color: white; margin: 2px; }
+        .badge-todos { background: var(--verde); }
+        .badge-seccion { background: var(--naranja); }
+        .badge-instrumento { background: var(--celeste); }
+
+        /* GESTIÓN DE ALUMNOS */
+        .alumno-item { background: white; padding: 15px; border-radius: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .alumno-info { flex: 1; }
+        .alumno-nombre { font-weight: 900; font-size: 15px; color: var(--azul); }
+        .alumno-inst { font-size: 12px; color: #777; margin-top: 3px; }
+        .alumno-actions { display: flex; gap: 8px; }
+        .btn-icon { background: none; border: none; font-size: 20px; cursor: pointer; padding: 5px 10px; }
+        .btn-edit { color: var(--naranja); }
+        .btn-delete { color: var(--rojo); }
+
+        .file-upload { display: none; }
+        .upload-btn { background: var(--celeste); color: white; padding: 12px; border-radius: 10px; cursor: pointer; display: inline-block; font-weight: 700; font-size: 13px; margin: 5px; }
+        
+        .preview-img { width: 100%; max-height: 200px; object-fit: cover; border-radius: 10px; margin-top: 10px; }
+        .preview-video { width: 100%; max-height: 200px; border-radius: 10px; margin-top: 10px; }
+
+        .checkbox-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+        .checkbox-item { display: flex; align-items: center; gap: 8px; padding: 8px; background: #f9f9f9; border-radius: 8px; }
+        .checkbox-item input { cursor: pointer; }
+        .checkbox-item label { cursor: pointer; font-size: 12px; }
+
+        .section-title { font-size: 18px; font-weight: 900; color: var(--azul); margin: 20px 0 10px 0; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div id="home">
+        <!-- INSTRUMENTOS FIJOS DE FONDO CON EMOJIS -->
+        <div class="inst-fijo i-tpt">🎺</div>
+        <div class="inst-fijo i-tbn">🎺</div>
+        <div class="inst-fijo i-sax">🎷</div>
+        <div class="inst-fijo i-tam">🥁</div>
+        <div class="inst-fijo i-cla">🎵</div>
+
+        <!-- NOTAS MUSICALES FLOTANTES -->
+        <div class="nota-v" style="top:20%; left:20%; animation-delay:0s; font-size:20px;">🎵</div>
+        <div class="nota-v" style="top:45%; right:25%; animation-delay:1.5s; font-size:25px;">🎶</div>
+        <div class="nota-v" style="bottom:25%; left:35%; animation-delay:3s; font-size:18px;">🎵</div>
+        <div class="nota-v" style="top:60%; left:15%; animation-delay:0.8s; font-size:22px;">🎶</div>
+        <div class="nota-v" style="top:30%; right:10%; animation-delay:2.2s; font-size:28px;">🎵</div>
+        <div class="nota-v" style="bottom:40%; right:30%; animation-delay:1s; font-size:20px;">🎶</div>
+        <div class="nota-v" style="top:70%; left:50%; animation-delay:2.8s; font-size:24px;">🎵</div>
+        <div class="nota-v" style="bottom:60%; left:10%; animation-delay:0.5s; font-size:19px;">🎶</div>
+        <div class="nota-v" style="top:15%; left:60%; animation-delay:3.5s; font-size:26px;">🎵</div>
+        <div class="nota-v" style="bottom:35%; right:15%; animation-delay:1.8s; font-size:21px;">🎶</div>
+        <div class="nota-v" style="top:50%; left:45%; animation-delay:2.5s; font-size:23px;">🎼</div>
+        <div class="nota-v" style="bottom:50%; right:40%; animation-delay:0.3s; font-size:20px;">🎵</div>
+
+        <div class="logo-h">
+            <h1 class="titulo-h">Escuela Normal Superior<br>Sagrado Corazón</h1>
+            <p style="margin-top:10px; font-weight:700;">Bitácora Banda Sinfónica 2026</p>
+        </div>
+
+        <div class="banners-grid">
+            <div class="card-h" onclick="irApp()">
+                <i class="fas fa-users" style="font-size:25px; margin-right:15px; color:var(--azul);"></i>
+                <div style="text-align:left;"><strong>Banda Juvenil</strong><br><small>Lista y Reporte Individual</small></div>
+                <i class="fas fa-chevron-right" style="margin-left:auto; color:var(--oro);"></i>
+            </div>
+            <div class="card-h" style="opacity:0.8" onclick="alert('Próximamente')">
+                <i class="fas fa-child" style="font-size:25px; margin-right:15px;"></i>
+                <div style="text-align:left;"><strong>Banda Infantil</strong><br><small>Semillero</small></div>
+                <i class="fas fa-lock" style="margin-left:auto;"></i>
+            </div>
+            <div class="card-h" style="opacity:0.8" onclick="alert('Próximamente')">
+                <i class="fas fa-music" style="font-size:25px; margin-right:15px;"></i>
+                <div style="text-align:left;"><strong>Prebanda</strong><br><small>Proceso Inicial</small></div>
+                <i class="fas fa-lock" style="margin-left:auto;"></i>
+            </div>
+        </div>
+    </div>
+
+    <div id="app">
+        <div class="nav-top">
+            <i class="fas fa-arrow-left" onclick="irHome()" style="font-size: 22px; color: var(--azul); cursor: pointer;"></i>
+            <h2 style="font-size: 13px; margin:0; font-weight:900;">GESTIÓN BANDA SINFÓNICA</h2>
+            <div style="width:22px"></div>
+        </div>
+
+        <!-- TAB ASISTENCIA -->
+        <div id="t-asistencia" class="tab active">
+            <p style="text-align:center; font-size:11px; color:#999; font-weight:bold; margin-bottom:10px;">TOCA EL NOMBRE PARA VER BITÁCORA</p>
+            <div id="lista-render"></div>
+            <button class="btn-save-dia" onclick="g_dia()"><i class="fas fa-save"></i> GUARDAR TODO EL DÍA</button>
+        </div>
+
+        <!-- TAB HISTORIAL -->
+        <div id="t-historial" class="tab">
+            <div id="hist-render"></div>
+        </div>
+
+        <!-- TAB REPORTES -->
+        <div id="t-reportes" class="tab">
+            <div style="padding:15px;">
+                <h3 style="color:var(--azul); margin:0 0 15px 0; text-align:center;">📊 REPORTES MENSUALES</h3>
+                
+                <div style="background:white; padding:15px; border-radius:12px; margin-bottom:15px;">
+                    <label style="font-size:12px; font-weight:700; color:#777;">Seleccionar Mes y Año:</label>
+                    <div style="display:grid; grid-template-columns:2fr 1fr; gap:10px; margin-top:8px;">
+                        <select id="sel-mes" style="padding:12px; border-radius:8px; border:2px solid #eee; font-weight:700;">
+                            <option value="1">Enero</option>
+                            <option value="2">Febrero</option>
+                            <option value="3">Marzo</option>
+                            <option value="4">Abril</option>
+                            <option value="5">Mayo</option>
+                            <option value="6">Junio</option>
+                            <option value="7">Julio</option>
+                            <option value="8">Agosto</option>
+                            <option value="9">Septiembre</option>
+                            <option value="10">Octubre</option>
+                            <option value="11">Noviembre</option>
+                            <option value="12">Diciembre</option>
+                        </select>
+                        <select id="sel-año" style="padding:12px; border-radius:8px; border:2px solid #eee; font-weight:700;">
+                            <option value="2024">2024</option>
+                            <option value="2025">2025</option>
+                            <option value="2026" selected>2026</option>
+                            <option value="2027">2027</option>
+                        </select>
+                    </div>
+                    <button onclick="generarReporte()" style="width:100%; margin-top:12px; background:var(--azul); color:white; padding:14px; border:none; border-radius:10px; font-weight:900; font-size:14px; cursor: pointer;">
+                        <i class="fas fa-chart-bar"></i> GENERAR REPORTE
+                    </button>
+                </div>
+
+                <div id="reporte-resultado"></div>
+            </div>
+        </div>
+
+        <!-- TAB EVENTOS -->
+        <div id="t-eventos" class="tab">
+            <div style="padding:15px;">
+                <h3 class="section-title">🎭 EVENTOS Y PRESENTACIONES</h3>
+                <button class="btn-success" onclick="abrirModalEvento()" style="width:100%; margin-bottom:20px;">
+                    <i class="fas fa-plus"></i> CREAR NUEVO EVENTO
+                </button>
+                <div id="eventos-render"></div>
+            </div>
+        </div>
+
+        <!-- TAB AVISOS -->
+        <div id="t-avisos" class="tab">
+            <div style="padding:15px;">
+                <h3 class="section-title">📢 AVISOS DE ENSAYOS Y CLASES</h3>
+                <button class="btn-success" onclick="abrirModalAviso()" style="width:100%; margin-bottom:20px;">
+                    <i class="fas fa-plus"></i> CREAR NUEVO AVISO
+                </button>
+                <div id="avisos-render"></div>
+            </div>
+        </div>
+
+        <!-- TAB AJUSTES -->
+        <div id="t-ajustes" class="tab">
+            <div style="padding:15px;">
+                <h3 class="section-title">⚙️ GESTIÓN DE ALUMNOS</h3>
+                <button class="btn-success" onclick="abrirModalAlumno()" style="width:100%; margin-bottom:20px;">
+                    <i class="fas fa-user-plus"></i> AGREGAR NUEVO ALUMNO
+                </button>
+                <div id="alumnos-render"></div>
+            </div>
+        </div>
+
+        <!-- FOOTER NAVEGACIÓN -->
+        <div class="nav-footer">
+            <div class="n-item active" onclick="verTab('asistencia', this)">
+                <div class="icon-box-active"><i class="fas fa-clipboard-check"></i></div>
+                <span>Asistencia</span>
+            </div>
+            <div class="n-item" onclick="verTab('historial', this)">
+                <div class="icon-box-active"><i class="fas fa-history"></i></div>
+                <span>Historial</span>
+            </div>
+            <div class="n-item" onclick="verTab('reportes', this)">
+                <div class="icon-box-active"><i class="fas fa-chart-bar"></i></div>
+                <span>Reportes</span>
+            </div>
+            <div class="n-item" onclick="verTab('eventos', this)">
+                <div class="icon-box-active"><i class="fas fa-calendar-star"></i></div>
+                <span>Eventos</span>
+            </div>
+            <div class="n-item" onclick="verTab('avisos', this)">
+                <div class="icon-box-active"><i class="fas fa-bullhorn"></i></div>
+                <span>Avisos</span>
+            </div>
+            <div class="n-item" onclick="verTab('ajustes', this)">
+                <div class="icon-box-active"><i class="fas fa-cog"></i></div>
+                <span>Ajustes</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ESTADÍSTICAS ALUMNO -->
+    <div id="modal-r" class="overlay" onclick="if(event.target.id=='modal-r')this.style.display='none'">
+        <div class="m-box">
+            <h2 id="v-nom" style="margin:0; color:var(--azul)">Nombre</h2>
+            <p id="v-ins" style="color:#777; margin-bottom:20px;">Inst</p>
+            <div class="s-grid">
+                <div class="s-box" style="background:var(--verde)"><span id="s-p" style="font-size:24px">0</span><br><small>PRESENTE</small></div>
+                <div class="s-box" style="background:var(--rojo)"><span id="s-a" style="font-size:24px">0</span><br><small>AUSENTE</small></div>
+                <div class="s-box" style="background:var(--naranja)"><span id="s-t" style="font-size:24px">0</span><br><small>TARDE</small></div>
+                <div class="s-box" style="background:var(--celeste)"><span id="s-e" style="font-size:24px">0</span><br><small>EXCUSA</small></div>
+            </div>
+            <div id="v-det" style="margin-top:20px; text-align:left; font-size:12px; color:#444; max-height:180px; overflow-y:auto; border-top:1px solid #eee; padding-top:10px;"></div>
+        </div>
+    </div>
+
+    <!-- MODAL ALUMNO (AGREGAR/EDITAR) -->
+    <div id="modal-alumno" class="overlay" onclick="if(event.target.id=='modal-alumno')cerrarModalAlumno()">
+        <div class="m-box">
+            <h2 id="titulo-modal-alumno" style="margin:0 0 20px 0; color:var(--azul)">Agregar Alumno</h2>
+            <div class="form-group">
+                <label>Nombre completo:</label>
+                <input type="text" id="input-nombre" placeholder="Ej: María García">
+            </div>
+            <div class="form-group">
+                <label>Instrumento:</label>
+                <select id="input-instrumento">
+                    <option value="">Seleccionar...</option>
+                    <option value="Flauta">Flauta</option>
+                    <option value="Clarinete">Clarinete</option>
+                    <option value="Saxo Alto">Saxo Alto</option>
+                    <option value="Saxo Tenor">Saxo Tenor</option>
+                    <option value="Saxo Barítono">Saxo Barítono</option>
+                    <option value="Trompeta">Trompeta</option>
+                    <option value="Corno">Corno</option>
+                    <option value="Trombón">Trombón</option>
+                    <option value="Eufonio">Eufonio</option>
+                    <option value="Tuba">Tuba</option>
+                    <option value="Percusión">Percusión</option>
+                    <option value="Violoncello">Violoncello</option>
+                </select>
+            </div>
+            <div style="margin-top:20px;">
+                <button class="btn-success" onclick="guardarAlumno()"><i class="fas fa-save"></i> Guardar</button>
+                <button class="btn-secondary" onclick="cerrarModalAlumno()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL EVENTO -->
+    <div id="modal-evento" class="overlay" onclick="if(event.target.id=='modal-evento')cerrarModalEvento()">
+        <div class="m-box">
+            <h2 style="margin:0 0 20px 0; color:var(--azul)">📅 Crear Evento</h2>
+            
+            <div class="form-group">
+                <label>Título del evento:</label>
+                <input type="text" id="evento-titulo" placeholder="Ej: Concierto de Primavera">
+            </div>
+            
+            <div class="form-group">
+                <label>Descripción:</label>
+                <textarea id="evento-desc" placeholder="Detalles del evento..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Fecha y hora:</label>
+                <input type="datetime-local" id="evento-fecha">
+            </div>
+            
+            <div class="form-group">
+                <label>Lugar:</label>
+                <input type="text" id="evento-lugar" placeholder="Ej: Auditorio Principal">
+            </div>
+
+            <div class="form-group">
+                <label>Imagen o Video:</label>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <label for="evento-file" class="upload-btn">
+                        <i class="fas fa-upload"></i> Subir Archivo
+                    </label>
+                    <input type="file" id="evento-file" class="file-upload" accept="image/*,video/*" onchange="previewFile(this, 'evento')">
+                    <button class="upload-btn" style="background:var(--naranja);" onclick="mostrarInputUrl()">
+                        <i class="fas fa-link"></i> Pegar URL
+                    </button>
+                </div>
+                <input type="text" id="evento-url" style="display:none; margin-top:10px;" placeholder="https://...">
+                <div id="evento-preview"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Enlaces a redes sociales (opcional):</label>
+                <input type="text" id="evento-fb" placeholder="🔵 Facebook URL" style="margin-bottom:8px;">
+                <input type="text" id="evento-ig" placeholder="📷 Instagram URL" style="margin-bottom:8px;">
+                <input type="text" id="evento-yt" placeholder="🎥 YouTube URL" style="margin-bottom:8px;">
+                <input type="text" id="evento-tk" placeholder="🎵 TikTok URL" style="margin-bottom:8px;">
+                <input type="text" id="evento-wa" placeholder="💬 WhatsApp URL">
+            </div>
+
+            <div style="margin-top:20px;">
+                <button class="btn-success" onclick="guardarEvento()"><i class="fas fa-save"></i> Publicar Evento</button>
+                <button class="btn-secondary" onclick="cerrarModalEvento()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL AVISO -->
+    <div id="modal-aviso" class="overlay" onclick="if(event.target.id=='modal-aviso')cerrarModalAviso()">
+        <div class="m-box">
+            <h2 style="margin:0 0 20px 0; color:var(--azul)">📢 Crear Aviso</h2>
+            
+            <div class="form-group">
+                <label>Tipo de aviso:</label>
+                <select id="aviso-tipo">
+                    <option value="Ensayo">🎵 Ensayo</option>
+                    <option value="Clase">📚 Clase</option>
+                    <option value="Reunión">👥 Reunión</option>
+                    <option value="Otro">📋 Otro</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Título:</label>
+                <input type="text" id="aviso-titulo" placeholder="Ej: Ensayo General">
+            </div>
+            
+            <div class="form-group">
+                <label>Descripción:</label>
+                <textarea id="aviso-desc" placeholder="Detalles del aviso..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Fecha y hora:</label>
+                <input type="datetime-local" id="aviso-fecha">
+            </div>
+            
+            <div class="form-group">
+                <label>Lugar:</label>
+                <input type="text" id="aviso-lugar" placeholder="Ej: Sala de Ensayo">
+            </div>
+
+            <div class="form-group">
+                <label>Destinatarios:</label>
+                <div style="margin:10px 0;">
+                    <label style="display:flex; align-items:center; gap:8px; padding:10px; background:#f0f4f8; border-radius:8px; cursor:pointer;">
+                        <input type="checkbox" id="dest-todos" onchange="toggleDestinatarios()"> 
+                        <strong>Todos los alumnos</strong>
+                    </label>
+                </div>
+
+                <div id="dest-opciones">
+                    <p style="font-size:11px; font-weight:700; color:#999; margin:15px 0 5px 0;">POR SECCIÓN:</p>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dest-maderas" value="Vientos-Madera">
+                            <label for="dest-maderas">Vientos-Madera</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dest-metales" value="Vientos-Metal">
+                            <label for="dest-metales">Vientos-Metal</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dest-percusion" value="Percusión">
+                            <label for="dest-percusion">Percusión</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dest-cuerdas" value="Cuerdas">
+                            <label for="dest-cuerdas">Cuerdas</label>
+                        </div>
+                    </div>
+
+                    <p style="font-size:11px; font-weight:700; color:#999; margin:15px 0 5px 0;">POR INSTRUMENTO:</p>
+                    <div id="dest-instrumentos" class="checkbox-group"></div>
+                </div>
+            </div>
+
+            <div style="margin-top:20px;">
+                <button class="btn-success" onclick="guardarAviso()"><i class="fas fa-save"></i> Publicar Aviso</button>
+                <button class="btn-secondary" onclick="cerrarModalAviso()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    const K = 'ens_final_master_v32';
+    const K_ALUMNOS = 'ens_alumnos_v1';
+    const K_EVENTOS = 'ens_eventos_v1';
+    const K_AVISOS = 'ens_avisos_v1';
+
+    let banda = [];
+    let t_h = {};
+    let alumnoEditando = null;
+
+    // INICIALIZAR DATOS
+    function inicializarDatos() {
+        let alumnosGuardados = JSON.parse(localStorage.getItem(K_ALUMNOS));
+        
+        if (!alumnosGuardados || alumnosGuardados.length === 0) {
+            // Primera vez - usar datos iniciales
+            banda = [
+                {id:1, n:"Mariana Ferro", i:"Flauta"}, {id:2, n:"Celeste Roman", i:"Flauta"}, {id:3, n:"Julieta Leon", i:"Flauta"},
+                {id:4, n:"Luisa Contreras", i:"Clarinete"}, {id:5, n:"Alba García", i:"Clarinete"}, {id:6, n:"Luciana Mafla", i:"Clarinete"},
+                {id:7, n:"Maria Becerra", i:"Clarinete"}, {id:8, n:"Salomé Ramírez", i:"Clarinete"}, {id:9, n:"Isabella Ciro", i:"Clarinete"},
+                {id:10, n:"Evelyn Guevara", i:"Clarinete"}, {id:11, n:"María José Cruz", i:"Clarinete"}, {id:12, n:"Mariana Montealegre", i:"Clarinete"},
+                {id:13, n:"Jeronimo Rojas", i:"Clarinete"}, {id:14, n:"Mariangel Ramírez", i:"Clarinete"}, {id:15, n:"Salome Gañan", i:"Clarinete"},
+                {id:16, n:"Salome Rodas", i:"Clarinete"}, {id:17, n:"Celeste Mantilla", i:"Saxo Alto"}, {id:18, n:"Samanta Triana", i:"Saxo Alto"},
+                {id:19, n:"Benjamin Cataño", i:"Saxo Alto"}, {id:20, n:"Karen Campeon", i:"Saxo Alto"}, {id:21, n:"Sara Manuela Henao", i:"Saxo Tenor"},
+                {id:22, n:"Maria Camila Reyes", i:"Saxo Tenor"}, {id:23, n:"Mariana Saldarriaga", i:"Saxo Barítono"}, {id:24, n:"Julian Bañol", i:"Trompeta"},
+                {id:25, n:"Yesid Guapacha", i:"Trompeta"}, {id:26, n:"Samuel Alcalde", i:"Trompeta"}, {id:27, n:"Agustin Espitia", i:"Trompeta"},
+                {id:28, n:"Andres Juan Ospina", i:"Trompeta"}, {id:29, n:"Juan Diego Quicero", i:"Corno"}, {id:30, n:"José Miguel Garcés", i:"Corno"},
+                {id:31, n:"Juan Felipe Saldarriaga", i:"Eufonio"}, {id:32, n:"Bray Adeis Isaza", i:"Eufonio"}, {id:33, n:"Andrés Felipe Loaiza", i:"Trombón"},
+                {id:34, n:"Oscar Edilson Morales", i:"Trombón"}, {id:35, n:"Sebastian Saldarriaga", i:"Trombón"}, {id:36, n:"Santiago Guiral", i:"Trombón"},
+                {id:37, n:"Luis Fernando Guapacha", i:"Trombón"}, {id:38, n:"Emanuel Ospina Usma", i:"Tuba"}, {id:39, n:"Juan Manuel González", i:"Tuba"},
+                {id:42, n:"Michell Betancur", i:"Violoncello"}, {id:43, n:"Isabella Salazar", i:"Violoncello"}, {id:44, n:"Edwin Ladino", i:"Percusión"},
+                {id:45, n:"Santiago Alvarez", i:"Percusión"}, {id:46, n:"Matias Arandia", i:"Percusión"}, {id:47, n:"Isaac Ospina Garcia", i:"Percusión"},
+                {id:48, n:"Juan Ignacio Zuleta", i:"Percusión"}, {id:49, n:"Donnovan Gañan", i:"Percusión"}
+            ];
+            localStorage.setItem(K_ALUMNOS, JSON.stringify(banda));
+        } else {
+            banda = alumnosGuardados;
+        }
+    }
+
+    // Establecer mes actual al cargar
+    window.addEventListener('DOMContentLoaded', function() {
+        inicializarDatos();
+        const mesActual = new Date().getMonth() + 1;
+        const selMes = document.getElementById('sel-mes');
+        if(selMes) selMes.value = mesActual;
+    });
+
+    function irApp() { 
+        document.getElementById('home').style.display='none'; 
+        document.getElementById('app').style.display='block'; 
+        r_l(); 
+        r_h(); 
+        renderAlumnos();
+        renderEventos();
+        renderAvisos();
+    }
+    
+    function irHome() { 
+        document.getElementById('app').style.display='none'; 
+        document.getElementById('home').style.display='block'; 
+    }
+
+    // ==================== ASISTENCIA ====================
+    function r_l() {
+        const c = document.getElementById('lista-render');
+        let h = "";
+        banda.forEach(a => {
+            h += `<div class="c-alumno"><div class="n-clic" onclick="verH(${a.id})"><span class="n-txt">${a.n}</span><br><small style="font-weight:700;color:#777">${a.i}</small></div>
+            <div class="grid-asist">
+                <div id="p-${a.id}" class="b-opt" onclick="m(${a.id},'p')">PRESENTE</div>
+                <div id="a-${a.id}" class="b-opt" onclick="m(${a.id},'a')">AUSENTE</div>
+                <div id="t-${a.id}" class="b-opt" onclick="m(${a.id},'t')">TARDE</div>
+                <div id="e-${a.id}" class="b-opt" onclick="m(${a.id},'e')">EXCUSA</div>
+            </div></div>`;
+        });
+        c.innerHTML = h;
+    }
+
+    function m(id, t) {
+        t_h[id] = t;
+        ['p','a','t','e'].forEach(x => document.getElementById(`${x}-${id}`).className = 'b-opt');
+        document.getElementById(`${t}-${id}`).classList.add(`${t}-on`);
+    }
+
+    function g_dia() {
+        if(Object.keys(t_h).length === 0) { alert("Marca al menos un alumno."); return; }
+        const f = new Date().toLocaleDateString('es-CO');
+        let h = JSON.parse(localStorage.getItem(K)) || [];
+        h.push({ f, d: t_h });
+        localStorage.setItem(K, JSON.stringify(h));
+        alert("✅ Bitácora de hoy guardada."); 
+        t_h = {}; 
+        r_l(); 
+        r_h();
+    }
+
+    // ==================== HISTORIAL ====================
+    function r_h() {
+        const c = document.getElementById('hist-render');
+        let h = JSON.parse(localStorage.getItem(K)) || [];
+        let html = "";
+        
+        if(h.length === 0) {
+            c.innerHTML = "<p style='text-align:center; color:#999; margin-top:50px;'>Sin reportes guardados.</p>";
+            return;
+        }
+
+        html += `<div style="text-align:center; margin-bottom:20px;">
+            <button onclick="limpiarHistorial()" class="btn-danger">
+                <i class="fas fa-trash"></i> LIMPIAR TODO EL HISTORIAL
+            </button>
+        </div>`;
+
+        h.slice().reverse().forEach((reg, idx) => {
+            const realIdx = h.length - 1 - idx;
+            let p=0, aus=0, t=0, exc=0;
+            let detalles = "";
+            
+            Object.keys(reg.d).forEach(id => {
+                const alumno = banda.find(x => x.id == id);
+                if(!alumno) return;
+                const estado = reg.d[id];
+                
+                if(estado === 'p') p++;
+                else if(estado === 'a') { 
+                    aus++; 
+                    detalles += `<div style="padding:8px; background:#ffe6e6; border-radius:8px; margin:4px 0; font-size:12px;">
+                        <strong style="color:var(--rojo);">❌ ${alumno.n}</strong> - <small>${alumno.i}</small>
+                    </div>`;
+                }
+                else if(estado === 't') { 
+                    t++; 
+                    detalles += `<div style="padding:8px; background:#fff4e6; border-radius:8px; margin:4px 0; font-size:12px;">
+                        <strong style="color:var(--naranja);">⏰ ${alumno.n}</strong> - <small>${alumno.i}</small>
+                    </div>`;
+                }
+                else if(estado === 'e') { 
+                    exc++; 
+                    detalles += `<div style="padding:8px; background:#e6f7ff; border-radius:8px; margin:4px 0; font-size:12px;">
+                        <strong style="color:var(--celeste);">📄 ${alumno.n}</strong> - <small>${alumno.i}</small>
+                    </div>`;
+                }
+            });
+
+            html += `
+            <div style="background:white; padding:18px; border-radius:15px; margin-bottom:15px; border-left:8px solid var(--azul); box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <div>
+                        <div style="font-weight:900; font-size:16px; color:var(--azul);">📅 ${reg.f}</div>
+                        <div style="font-size:11px; color:#999; margin-top:4px;">Total registrados: ${Object.keys(reg.d).length} alumnos</div>
+                    </div>
+                    <button onclick="borrarRegistro(${realIdx})" class="btn-danger" style="padding:8px 12px; font-size:11px;">
+                        <i class="fas fa-trash"></i> Borrar
+                    </button>
+                </div>
+                
+                <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px;">
+                    <div style="background:var(--verde); color:white; padding:10px; border-radius:10px; text-align:center;">
+                        <div style="font-size:20px; font-weight:900;">${p}</div>
+                        <div style="font-size:9px;">PRESENTES</div>
+                    </div>
+                    <div style="background:var(--rojo); color:white; padding:10px; border-radius:10px; text-align:center;">
+                        <div style="font-size:20px; font-weight:900;">${aus}</div>
+                        <div style="font-size:9px;">AUSENTES</div>
+                    </div>
+                    <div style="background:var(--naranja); color:white; padding:10px; border-radius:10px; text-align:center;">
+                        <div style="font-size:20px; font-weight:900;">${t}</div>
+                        <div style="font-size:9px;">TARDES</div>
+                    </div>
+                    <div style="background:var(--celeste); color:white; padding:10px; border-radius:10px; text-align:center;">
+                        <div style="font-size:20px; font-weight:900;">${exc}</div>
+                        <div style="font-size:9px;">EXCUSAS</div>
+                    </div>
+                </div>
+
+                ${(aus > 0 || t > 0 || exc > 0) ? `
+                <div style="cursor:pointer; text-align:center; color:var(--azul); font-weight:700; font-size:12px; padding:8px; background:#f0f4f8; border-radius:8px;" 
+                     onclick="toggleDetalles('det-${realIdx}')">
+                    <i class="fas fa-chevron-down"></i> Ver detalles de fallas
+                </div>
+                <div id="det-${realIdx}" style="display:none; margin-top:10px; max-height:200px; overflow-y:auto;">
+                    ${detalles}
+                </div>
+                ` : ''}
+            </div>`;
+        });
+        
+        c.innerHTML = html;
+    }
+
+    function verH(id) {
+        const a = banda.find(x => x.id === id);
+        if(!a) return;
+        let h = JSON.parse(localStorage.getItem(K)) || [];
+        let p=0, aus=0, t=0, exc=0, det="";
+        h.forEach(r => {
+            const st = r.d[id];
+            if(st==='p') p++;
+            if(st==='a'){ aus++; det += `❌ Faltó el ${r.f}<br>`; }
+            if(st==='t'){ t++; det += `⏰ Tarde el ${r.f}<br>`; }
+            if(st==='e'){ exc++; det += `📄 Excusa el ${r.f}<br>`; }
+        });
+        document.getElementById('v-nom').innerText = a.n; 
+        document.getElementById('v-ins').innerText = a.i;
+        document.getElementById('s-p').innerText = p; 
+        document.getElementById('s-a').innerText = aus;
+        document.getElementById('s-t').innerText = t; 
+        document.getElementById('s-e').innerText = exc;
+        document.getElementById('v-det').innerHTML = det || "Sin fallas.";
+        document.getElementById('modal-r').style.display='flex';
+    }
+
+    function toggleDetalles(id) {
+        const el = document.getElementById(id);
+        if(el.style.display === 'none') {
+            el.style.display = 'block';
+        } else {
+            el.style.display = 'none';
+        }
+    }
+
+    function borrarRegistro(idx) {
+        if(!confirm('¿Estás seguro de eliminar este registro?')) return;
+        let h = JSON.parse(localStorage.getItem(K)) || [];
+        h.splice(idx, 1);
+        localStorage.setItem(K, JSON.stringify(h));
+        alert('✅ Registro eliminado');
+        r_h();
+    }
+
+    function limpiarHistorial() {
+        if(!confirm('⚠️ ¿ELIMINAR TODO EL HISTORIAL?\n\nEsta acción no se puede deshacer.')) return;
+        if(!confirm('¿Estás completamente seguro? Se perderán todos los registros guardados.')) return;
+        localStorage.removeItem(K);
+        alert('✅ Historial limpiado completamente');
+        r_h();
+    }
+
+    // ==================== REPORTES ====================
+    function generarReporte() {
+        const mes = document.getElementById('sel-mes').value;
+        const año = document.getElementById('sel-año').value;
+        const resultado = document.getElementById('reporte-resultado');
+        
+        let h = JSON.parse(localStorage.getItem(K)) || [];
+        
+        const registrosMes = h.filter(reg => {
+            const partes = reg.f.split('/');
+            const mesReg = partes[1];
+            const añoReg = partes[2];
+            return mesReg == mes && añoReg == año;
+        });
+
+        if(registrosMes.length === 0) {
+            resultado.innerHTML = `<div style="text-align:center; padding:40px; background:white; border-radius:15px;">
+                <i class="fas fa-inbox" style="font-size:50px; color:#ccc;"></i>
+                <p style="color:#999; margin-top:15px;">No hay registros para este mes</p>
+            </div>`;
+            return;
+        }
+
+        const nombreMes = ['', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'][mes];
+
+        let html = `
+        <div style="background:white; padding:20px; border-radius:15px; margin-bottom:15px; border-left:8px solid #FFD700;">
+            <h3 style="margin:0; color:#001f3f; text-align:center;">📅 ${nombreMes} ${año}</h3>
+            <p style="text-align:center; color:#777; font-size:12px; margin-top:5px;">Total de clases: ${registrosMes.length}</p>
+            
+            <button onclick="exportarReporteTexto()" class="btn-success" style="width:100%; margin-top:10px;">
+                <i class="fas fa-download"></i> DESCARGAR REPORTE COMPLETO
+            </button>
+        </div>`;
+
+        banda.forEach(alumno => {
+            let p=0, aus=0, t=0, exc=0;
+            let fechasFallas = [];
+
+            registrosMes.forEach(reg => {
+                const estado = reg.d[alumno.id];
+                if(estado === 'p') p++;
+                else if(estado === 'a') { aus++; fechasFallas.push(`❌ ${reg.f}`); }
+                else if(estado === 't') { t++; fechasFallas.push(`⏰ ${reg.f}`); }
+                else if(estado === 'e') { exc++; fechasFallas.push(`📄 ${reg.f}`); }
+            });
+
+            const total = p + aus + t + exc;
+            if(total === 0) return;
+
+            const porcentaje = ((p / total) * 100).toFixed(1);
+            let colorBarra = '#27ae60';
+            if(porcentaje < 70) colorBarra = '#e74c3c';
+            else if(porcentaje < 85) colorBarra = '#f39c12';
+
+            html += `
+            <div style="background:white; padding:18px; border-radius:15px; margin-bottom:12px; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+                <div style="margin-bottom:12px;">
+                    <div style="font-weight:900; font-size:16px; color:#001f3f;">${alumno.n}</div>
+                    <div style="font-size:11px; color:#777; margin-top:2px;">${alumno.i}</div>
+                </div>
+
+                <div style="background:#f5f5f5; border-radius:10px; height:8px; overflow:hidden; margin-bottom:10px;">
+                    <div style="background:${colorBarra}; height:100%; width:${porcentaje}%; transition:0.3s;"></div>
+                </div>
+                
+                <div style="text-align:center; font-size:11px; color:#777; margin-bottom:10px;">
+                    <strong style="font-size:18px; color:${colorBarra};">${porcentaje}%</strong> de asistencia
+                </div>
+
+                <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px;">
+                    <div style="background:#27ae60; color:white; padding:8px; border-radius:8px; text-align:center; font-size:11px;">
+                        <div style="font-size:16px; font-weight:900;">${p}</div>
+                        <div style="font-size:8px;">PRESENTE</div>
+                    </div>
+                    <div style="background:#e74c3c; color:white; padding:8px; border-radius:8px; text-align:center; font-size:11px;">
+                        <div style="font-size:16px; font-weight:900;">${aus}</div>
+                        <div style="font-size:8px;">AUSENTE</div>
+                    </div>
+                    <div style="background:#f39c12; color:white; padding:8px; border-radius:8px; text-align:center; font-size:11px;">
+                        <div style="font-size:16px; font-weight:900;">${t}</div>
+                        <div style="font-size:8px;">TARDE</div>
+                    </div>
+                    <div style="background:#3498db; color:white; padding:8px; border-radius:8px; text-align:center; font-size:11px;">
+                        <div style="font-size:16px; font-weight:900;">${exc}</div>
+                        <div style="font-size:8px;">EXCUSA</div>
+                    </div>
+                </div>
+
+                ${fechasFallas.length > 0 ? `
+                <div style="margin-top:10px; cursor:pointer; text-align:center; color:#001f3f; font-weight:700; font-size:11px; padding:6px; background:#f0f4f8; border-radius:6px;" 
+                     onclick="toggleDetalles('det-alumno-${alumno.id}')">
+                    <i class="fas fa-chevron-down"></i> Ver fechas de fallas (${fechasFallas.length})
+                </div>
+                <div id="det-alumno-${alumno.id}" style="display:none; margin-top:8px; font-size:11px; color:#666;">
+                    ${fechasFallas.map(f => `<div style="padding:4px 0;">${f}</div>`).join('')}
+                </div>
+                ` : ''}
+            </div>`;
+        });
+
+        resultado.innerHTML = html;
+    }
+
+    function exportarReporteTexto() {
+        const mes = document.getElementById('sel-mes').value;
+        const año = document.getElementById('sel-año').value;
+        const nombreMes = ['', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'][mes];
+        
+        let h = JSON.parse(localStorage.getItem(K)) || [];
+        const registrosMes = h.filter(reg => {
+            const partes = reg.f.split('/');
+            return partes[1] == mes && partes[2] == año;
+        });
+
+        let texto = `═══════════════════════════════════════════════════════\n`;
+        texto += `  REPORTE MENSUAL DE ASISTENCIA - BANDA SINFÓNICA\n`;
+        texto += `  Escuela Normal Superior Sagrado Corazón\n`;
+        texto += `═══════════════════════════════════════════════════════\n\n`;
+        texto += `📅 Período: ${nombreMes} ${año}\n`;
+        texto += `📊 Total de clases: ${registrosMes.length}\n`;
+        texto += `📝 Fecha de generación: ${new Date().toLocaleDateString('es-CO')}\n\n`;
+        texto += `═══════════════════════════════════════════════════════\n\n`;
+
+        banda.forEach(alumno => {
+            let p=0, aus=0, t=0, exc=0;
+            let fechasFallas = [];
+
+            registrosMes.forEach(reg => {
+                const estado = reg.d[alumno.id];
+                if(estado === 'p') p++;
+                else if(estado === 'a') { aus++; fechasFallas.push(`  ❌ Ausente: ${reg.f}`); }
+                else if(estado === 't') { t++; fechasFallas.push(`  ⏰ Tarde: ${reg.f}`); }
+                else if(estado === 'e') { exc++; fechasFallas.push(`  📄 Excusa: ${reg.f}`); }
+            });
+
+            const total = p + aus + t + exc;
+            if(total === 0) return;
+
+            const porcentaje = ((p / total) * 100).toFixed(1);
+
+            texto += `👤 ${alumno.n}\n`;
+            texto += `   Instrumento: ${alumno.i}\n`;
+            texto += `   ✅ Presentes: ${p}  |  ❌ Ausentes: ${aus}  |  ⏰ Tardes: ${t}  |  📄 Excusas: ${exc}\n`;
+            texto += `   📊 Porcentaje de asistencia: ${porcentaje}%\n`;
+            
+            if(fechasFallas.length > 0) {
+                texto += `   📋 Detalle de fallas:\n`;
+                fechasFallas.forEach(f => texto += `${f}\n`);
+            }
+            
+            texto += `\n${'-'.repeat(55)}\n\n`;
+        });
+
+        const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Reporte_${nombreMes}_${año}_BandaSinfonica.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+        
+        alert('✅ Reporte descargado correctamente');
+    }
+
+    // ==================== GESTIÓN DE ALUMNOS ====================
+    function renderAlumnos() {
+        const container = document.getElementById('alumnos-render');
+        let html = '';
+        
+        if(banda.length === 0) {
+            html = '<p style="text-align:center; color:#999; margin-top:40px;">No hay alumnos registrados</p>';
+        } else {
+            banda.forEach(alumno => {
+                html += `
+                <div class="alumno-item">
+                    <div class="alumno-info">
+                        <div class="alumno-nombre">${alumno.n}</div>
+                        <div class="alumno-inst">${alumno.i}</div>
+                    </div>
+                    <div class="alumno-actions">
+                        <button class="btn-icon btn-edit" onclick="editarAlumno(${alumno.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-icon btn-delete" onclick="eliminarAlumno(${alumno.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>`;
+            });
+        }
+        
+        container.innerHTML = html;
+    }
+
+    function abrirModalAlumno() {
+        alumnoEditando = null;
+        document.getElementById('titulo-modal-alumno').innerText = 'Agregar Alumno';
+        document.getElementById('input-nombre').value = '';
+        document.getElementById('input-instrumento').value = '';
+        document.getElementById('modal-alumno').style.display = 'flex';
+    }
+
+    function cerrarModalAlumno() {
+        document.getElementById('modal-alumno').style.display = 'none';
+        alumnoEditando = null;
+    }
+
+    function editarAlumno(id) {
+        const alumno = banda.find(a => a.id === id);
+        if(!alumno) return;
+        
+        alumnoEditando = id;
+        document.getElementById('titulo-modal-alumno').innerText = 'Editar Alumno';
+        document.getElementById('input-nombre').value = alumno.n;
+        document.getElementById('input-instrumento').value = alumno.i;
+        document.getElementById('modal-alumno').style.display = 'flex';
+    }
+
+    function guardarAlumno() {
+        const nombre = document.getElementById('input-nombre').value.trim();
+        const instrumento = document.getElementById('input-instrumento').value;
+        
+        if(!nombre || !instrumento) {
+            alert('Por favor completa todos los campos');
+            return;
+        }
+        
+        if(alumnoEditando) {
+            // Editar existente
+            const index = banda.findIndex(a => a.id === alumnoEditando);
+            banda[index].n = nombre;
+            banda[index].i = instrumento;
+        } else {
+            // Agregar nuevo
+            const nuevoId = banda.length > 0 ? Math.max(...banda.map(a => a.id)) + 1 : 1;
+            banda.push({ id: nuevoId, n: nombre, i: instrumento });
+        }
+        
+        localStorage.setItem(K_ALUMNOS, JSON.stringify(banda));
+        renderAlumnos();
+        r_l(); // Actualizar lista de asistencia
+        cerrarModalAlumno();
+        alert('✅ Alumno guardado correctamente');
+    }
+
+    function eliminarAlumno(id) {
+        const alumno = banda.find(a => a.id === id);
+        if(!confirm(`¿Eliminar a ${alumno.n}?\n\nEsto también eliminará su historial de asistencia.`)) return;
+        
+        banda = banda.filter(a => a.id !== id);
+        localStorage.setItem(K_ALUMNOS, JSON.stringify(banda));
+        renderAlumnos();
+        r_l();
+        alert('✅ Alumno eliminado');
+    }
+
+    // ==================== EVENTOS ====================
+    function renderEventos() {
+        const container = document.getElementById('eventos-render');
+        let eventos = JSON.parse(localStorage.getItem(K_EVENTOS)) || [];
+        
+        const ahora = new Date();
+        const activos = eventos.filter(e => new Date(e.fecha) >= ahora);
+        const pasados = eventos.filter(e => new Date(e.fecha) < ahora);
+        
+        let html = '';
+        
+        if(activos.length > 0) {
+            html += '<h4 style="color:var(--azul); margin:20px 0 10px 0;">📅 Próximos Eventos</h4>';
+            activos.forEach((evento, idx) => {
+                html += renderEventoCard(evento, idx, false);
+            });
+        }
+        
+        if(pasados.length > 0) {
+            html += '<h4 style="color:#999; margin:30px 0 10px 0;">📦 Eventos Pasados</h4>';
+            pasados.forEach((evento, idx) => {
+                html += renderEventoCard(evento, idx, true);
+            });
+        }
+        
+        if(eventos.length === 0) {
+            html = '<p style="text-align:center; color:#999; margin-top:40px;">No hay eventos publicados</p>';
+        }
+        
+        container.innerHTML = html;
+    }
+
+    function renderEventoCard(evento, idx, pasado) {
+        const fecha = new Date(evento.fecha);
+        const fechaStr = fecha.toLocaleDateString('es-CO', { 
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' 
+        });
+        
+        let mediaHtml = '';
+        if(evento.mediaUrl) {
+            if(evento.mediaUrl.includes('youtube.com') || evento.mediaUrl.includes('youtu.be')) {
+                const videoId = evento.mediaUrl.includes('youtu.be') ? 
+                    evento.mediaUrl.split('/').pop() : 
+                    new URL(evento.mediaUrl).searchParams.get('v');
+                mediaHtml = `<iframe class="evento-video" src="https://www.youtube.com/embed/${videoId}" frameborder="0" allowfullscreen></iframe>`;
+            } else if(evento.mediaUrl.match(/\.(jpeg|jpg|gif|png|webp)$/)) {
+                mediaHtml = `<img src="${evento.mediaUrl}" class="evento-img" alt="Evento">`;
+            } else if(evento.mediaUrl.match(/\.(mp4|webm|ogg)$/)) {
+                mediaHtml = `<video controls class="evento-video"><source src="${evento.mediaUrl}"></video>`;
+            } else {
+                mediaHtml = `<img src="${evento.mediaUrl}" class="evento-img" alt="Evento" onerror="this.style.display='none'">`;
+            }
+        } else if(evento.mediaData) {
+            if(evento.mediaData.startsWith('data:image')) {
+                mediaHtml = `<img src="${evento.mediaData}" class="evento-img" alt="Evento">`;
+            } else if(evento.mediaData.startsWith('data:video')) {
+                mediaHtml = `<video controls class="evento-video"><source src="${evento.mediaData}"></video>`;
+            }
+        }
+        
+        let redesHtml = '';
+        if(evento.redes) {
+            redesHtml = '<div class="redes-links">';
+            if(evento.redes.fb) redesHtml += `<a href="${evento.redes.fb}" target="_blank" class="red-link red-fb"><i class="fab fa-facebook"></i> Facebook</a>`;
+            if(evento.redes.ig) redesHtml += `<a href="${evento.redes.ig}" target="_blank" class="red-link red-ig"><i class="fab fa-instagram"></i> Instagram</a>`;
+            if(evento.redes.yt) redesHtml += `<a href="${evento.redes.yt}" target="_blank" class="red-link red-yt"><i class="fab fa-youtube"></i> YouTube</a>`;
+            if(evento.redes.tk) redesHtml += `<a href="${evento.redes.tk}" target="_blank" class="red-link red-tk"><i class="fab fa-tiktok"></i> TikTok</a>`;
+            if(evento.redes.wa) redesHtml += `<a href="${evento.redes.wa}" target="_blank" class="red-link red-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>`;
+            redesHtml += '</div>';
+        }
+        
+        return `
+        <div class="evento-card" style="${pasado ? 'opacity:0.6;' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:10px;">
+                <h3 style="margin:0; color:var(--azul); font-size:18px;">${evento.titulo}</h3>
+                <button class="btn-icon btn-delete" onclick="eliminarEvento(${idx})">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+            ${mediaHtml}
+            <p style="color:#666; font-size:14px; margin:10px 0;">${evento.descripcion}</p>
+            <div style="font-size:12px; color:#999; margin:10px 0;">
+                <div><i class="fas fa-calendar"></i> ${fechaStr}</div>
+                ${evento.lugar ? `<div style="margin-top:5px;"><i class="fas fa-map-marker-alt"></i> ${evento.lugar}</div>` : ''}
+            </div>
+            ${redesHtml}
+        </div>`;
+    }
+
+    function abrirModalEvento() {
+        document.getElementById('evento-titulo').value = '';
+        document.getElementById('evento-desc').value = '';
+        document.getElementById('evento-fecha').value = '';
+        document.getElementById('evento-lugar').value = '';
+        document.getElementById('evento-url').value = '';
+        document.getElementById('evento-url').style.display = 'none';
+        document.getElementById('evento-fb').value = '';
+        document.getElementById('evento-ig').value = '';
+        document.getElementById('evento-yt').value = '';
+        document.getElementById('evento-tk').value = '';
+        document.getElementById('evento-wa').value = '';
+        document.getElementById('evento-preview').innerHTML = '';
+        document.getElementById('modal-evento').style.display = 'flex';
+    }
+
+    function cerrarModalEvento() {
+        document.getElementById('modal-evento').style.display = 'none';
+    }
+
+    function mostrarInputUrl() {
+        document.getElementById('evento-url').style.display = 'block';
+    }
+
+    function previewFile(input, tipo) {
+        const file = input.files[0];
+        if(!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const preview = document.getElementById(tipo + '-preview');
+            if(file.type.startsWith('image/')) {
+                preview.innerHTML = `<img src="${e.target.result}" class="preview-img">`;
+            } else if(file.type.startsWith('video/')) {
+                preview.innerHTML = `<video controls class="preview-video"><source src="${e.target.result}"></video>`;
+            }
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function guardarEvento() {
+        const titulo = document.getElementById('evento-titulo').value.trim();
+        const descripcion = document.getElementById('evento-desc').value.trim();
+        const fecha = document.getElementById('evento-fecha').value;
+        const lugar = document.getElementById('evento-lugar').value.trim();
+        const url = document.getElementById('evento-url').value.trim();
+        const file = document.getElementById('evento-file').files[0];
+        
+        if(!titulo || !descripcion || !fecha) {
+            alert('Por favor completa al menos título, descripción y fecha');
+            return;
+        }
+        
+        let eventos = JSON.parse(localStorage.getItem(K_EVENTOS)) || [];
+        
+        const nuevoEvento = {
+            titulo,
+            descripcion,
+            fecha,
+            lugar,
+            mediaUrl: url || null,
+            mediaData: null,
+            redes: {
+                fb: document.getElementById('evento-fb').value.trim(),
+                ig: document.getElementById('evento-ig').value.trim(),
+                yt: document.getElementById('evento-yt').value.trim(),
+                tk: document.getElementById('evento-tk').value.trim(),
+                wa: document.getElementById('evento-wa').value.trim()
+            }
+        };
+        
+        if(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                nuevoEvento.mediaData = e.target.result;
+                eventos.push(nuevoEvento);
+                localStorage.setItem(K_EVENTOS, JSON.stringify(eventos));
+                renderEventos();
+                cerrarModalEvento();
+                alert('✅ Evento publicado correctamente');
+            };
+            reader.readAsDataURL(file);
+        } else {
+            eventos.push(nuevoEvento);
+            localStorage.setItem(K_EVENTOS, JSON.stringify(eventos));
+            renderEventos();
+            cerrarModalEvento();
+            alert('✅ Evento publicado correctamente');
+        }
+    }
+
+    function eliminarEvento(idx) {
+        if(!confirm('¿Eliminar este evento?')) return;
+        let eventos = JSON.parse(localStorage.getItem(K_EVENTOS)) || [];
+        eventos.splice(idx, 1);
+        localStorage.setItem(K_EVENTOS, JSON.stringify(eventos));
+        renderEventos();
+        alert('✅ Evento eliminado');
+    }
+
+    // ==================== AVISOS ====================
+    function renderAvisos() {
+        const container = document.getElementById('avisos-render');
+        let avisos = JSON.parse(localStorage.getItem(K_AVISOS)) || [];
+        
+        const ahora = new Date();
+        const activos = avisos.filter(a => new Date(a.fecha) >= ahora);
+        const pasados = avisos.filter(a => new Date(a.fecha) < ahora);
+        
+        let html = '';
+        
+        if(activos.length > 0) {
+            html += '<h4 style="color:var(--azul); margin:20px 0 10px 0;">📢 Avisos Activos</h4>';
+            activos.forEach((aviso, idx) => {
+                html += renderAvisoCard(aviso, idx, false);
+            });
+        }
+        
+        if(pasados.length > 0) {
+            html += '<h4 style="color:#999; margin:30px 0 10px 0;">📦 Avisos Pasados</h4>';
+            pasados.forEach((aviso, idx) => {
+                html += renderAvisoCard(aviso, idx, true);
+            });
+        }
+        
+        if(avisos.length === 0) {
+            html = '<p style="text-align:center; color:#999; margin-top:40px;">No hay avisos publicados</p>';
+        }
+        
+        container.innerHTML = html;
+    }
+
+    function renderAvisoCard(aviso, idx, pasado) {
+        const fecha = new Date(aviso.fecha);
+        const fechaStr = fecha.toLocaleDateString('es-CO', { 
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' 
+        });
+        
+        let destinatariosHtml = '';
+        if(aviso.destinatarios.todos) {
+            destinatariosHtml = '<span class="badge badge-todos">TODOS LOS ALUMNOS</span>';
+        } else {
+            if(aviso.destinatarios.secciones) {
+                aviso.destinatarios.secciones.forEach(s => {
+                    destinatariosHtml += `<span class="badge badge-seccion">${s}</span>`;
+                });
+            }
+            if(aviso.destinatarios.instrumentos) {
+                aviso.destinatarios.instrumentos.forEach(i => {
+                    destinatariosHtml += `<span class="badge badge-instrumento">${i}</span>`;
+                });
+            }
+        }
+        
+        return `
+        <div class="aviso-card" style="${pasado ? 'opacity:0.6;' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:10px;">
+                <div>
+                    <span style="background:var(--celeste); color:white; padding:4px 10px; border-radius:15px; font-size:11px; font-weight:900;">${aviso.tipo}</span>
+                    <h3 style="margin:8px 0 0 0; color:var(--azul); font-size:18px;">${aviso.titulo}</h3>
+                </div>
+                <div style="display:flex; gap:5px;">
+                    <button class="btn-icon" style="color:var(--verde);" onclick="compartirAviso(${idx})" title="Compartir">
+                        <i class="fas fa-share-alt"></i>
+                    </button>
+                    <button class="btn-icon btn-delete" onclick="eliminarAviso(${idx})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+            <p style="color:#666; font-size:14px; margin:10px 0;">${aviso.descripcion}</p>
+            <div style="font-size:12px; color:#999; margin:10px 0;">
+                <div><i class="fas fa-calendar"></i> ${fechaStr}</div>
+                ${aviso.lugar ? `<div style="margin-top:5px;"><i class="fas fa-map-marker-alt"></i> ${aviso.lugar}</div>` : ''}
+            </div>
+            <div style="margin-top:10px;">
+                <strong style="font-size:11px; color:#777;">Para:</strong><br>
+                ${destinatariosHtml}
+            </div>
+        </div>`;
+    }
+
+    function abrirModalAviso() {
+        document.getElementById('aviso-tipo').value = 'Ensayo';
+        document.getElementById('aviso-titulo').value = '';
+        document.getElementById('aviso-desc').value = '';
+        document.getElementById('aviso-fecha').value = '';
+        document.getElementById('aviso-lugar').value = '';
+        document.getElementById('dest-todos').checked = false;
+        
+        // Renderizar checkboxes de instrumentos
+        const instrumentos = [...new Set(banda.map(a => a.i))].sort();
+        const container = document.getElementById('dest-instrumentos');
+        container.innerHTML = '';
+        instrumentos.forEach(inst => {
+            container.innerHTML += `
+            <div class="checkbox-item">
+                <input type="checkbox" id="dest-inst-${inst}" value="${inst}">
+                <label for="dest-inst-${inst}">${inst}</label>
+            </div>`;
+        });
+        
+        document.getElementById('dest-opciones').style.display = 'block';
+        document.getElementById('modal-aviso').style.display = 'flex';
+    }
+
+    function cerrarModalAviso() {
+        document.getElementById('modal-aviso').style.display = 'none';
+    }
+
+    function toggleDestinatarios() {
+        const todos = document.getElementById('dest-todos').checked;
+        document.getElementById('dest-opciones').style.display = todos ? 'none' : 'block';
+    }
+
+    function guardarAviso() {
+        const tipo = document.getElementById('aviso-tipo').value;
+        const titulo = document.getElementById('aviso-titulo').value.trim();
+        const descripcion = document.getElementById('aviso-desc').value.trim();
+        const fecha = document.getElementById('aviso-fecha').value;
+        const lugar = document.getElementById('aviso-lugar').value.trim();
+        
+        if(!titulo || !descripcion || !fecha) {
+            alert('Por favor completa al menos título, descripción y fecha');
+            return;
+        }
+        
+        const todos = document.getElementById('dest-todos').checked;
+        let destinatarios = { todos };
+        
+        if(!todos) {
+            const secciones = [];
+            if(document.getElementById('dest-maderas').checked) secciones.push('Vientos-Madera');
+            if(document.getElementById('dest-metales').checked) secciones.push('Vientos-Metal');
+            if(document.getElementById('dest-percusion').checked) secciones.push('Percusión');
+            if(document.getElementById('dest-cuerdas').checked) secciones.push('Cuerdas');
+            
+            const instrumentos = [];
+            document.querySelectorAll('#dest-instrumentos input:checked').forEach(cb => {
+                instrumentos.push(cb.value);
+            });
+            
+            if(secciones.length === 0 && instrumentos.length === 0) {
+                alert('Debes seleccionar al menos un destinatario');
+                return;
+            }
+            
+            destinatarios.secciones = secciones;
+            destinatarios.instrumentos = instrumentos;
+        }
+        
+        let avisos = JSON.parse(localStorage.getItem(K_AVISOS)) || [];
+        
+        avisos.push({
+            tipo,
+            titulo,
+            descripcion,
+            fecha,
+            lugar,
+            destinatarios
+        });
+        
+        localStorage.setItem(K_AVISOS, JSON.stringify(avisos));
+        renderAvisos();
+        cerrarModalAviso();
+        alert('✅ Aviso publicado correctamente');
+    }
+
+    function compartirAviso(idx) {
+        let avisos = JSON.parse(localStorage.getItem(K_AVISOS)) || [];
+        const aviso = avisos[idx];
+        
+        const fecha = new Date(aviso.fecha);
+        const fechaStr = fecha.toLocaleDateString('es-CO', { 
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' 
+        });
+        
+        let destinatariosTexto = '';
+        if(aviso.destinatarios.todos) {
+            destinatariosTexto = 'Todos los alumnos';
+        } else {
+            const dest = [];
+            if(aviso.destinatarios.secciones) dest.push(...aviso.destinatarios.secciones);
+            if(aviso.destinatarios.instrumentos) dest.push(...aviso.destinatarios.instrumentos);
+            destinatariosTexto = dest.join(', ');
+        }
+        
+        const texto = `
+🎺 *BANDA SINFÓNICA - ENS SAGRADO CORAZÓN* 🎺
+
+📢 *${aviso.tipo.toUpperCase()}: ${aviso.titulo}*
+
+${aviso.descripcion}
+
+📅 *Fecha:* ${fechaStr}
+${aviso.lugar ? `📍 *Lugar:* ${aviso.lugar}` : ''}
+
+👥 *Para:* ${destinatariosTexto}
+
+¡No faltes! 🎵
+        `.trim();
+        
+        // Copiar al portapapeles
+        navigator.clipboard.writeText(texto).then(() => {
+            alert('✅ Aviso copiado al portapapeles\nAhora puedes pegarlo en WhatsApp');
+        }).catch(() => {
+            // Fallback para navegadores que no soportan clipboard API
+            const textarea = document.createElement('textarea');
+            textarea.value = texto;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            alert('✅ Aviso copiado al portapapeles\nAhora puedes pegarlo en WhatsApp');
+        });
+    }
+
+    function eliminarAviso(idx) {
+        if(!confirm('¿Eliminar este aviso?')) return;
+        let avisos = JSON.parse(localStorage.getItem(K_AVISOS)) || [];
+        avisos.splice(idx, 1);
+        localStorage.setItem(K_AVISOS, JSON.stringify(avisos));
+        renderAvisos();
+        alert('✅ Aviso eliminado');
+    }
+
+    // ==================== NAVEGACIÓN ====================
+    function verTab(tab, el) {
+        document.querySelectorAll('.tab').forEach(c => c.classList.remove('active'));
+        document.getElementById('t-'+tab).classList.add('active');
+        document.querySelectorAll('.n-item').forEach(l => l.classList.remove('active'));
+        el.classList.add('active');
+        
+        // Actualizar contenido según la pestaña
+        if(tab === 'eventos') renderEventos();
+        if(tab === 'avisos') renderAvisos();
+        if(tab === 'ajustes') renderAlumnos();
+    }
+</script>
+</body>
+</html>
